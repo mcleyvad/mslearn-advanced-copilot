@@ -39,3 +39,20 @@ def monthly_average(country: str, city: str, month: str):
 openapi_schema = app.openapi()
 with open(join(wellknown_path, "openapi.json"), "w") as f:
     json.dump(openapi_schema, f)
+
+# Endpoint para datos históricos completos
+@app.get('/historical')
+def get_historical():
+    """
+    Retorna todos los datos históricos de clima almacenados en weather.json.
+    """
+    return data
+
+@app.get('/countries/{country}/cities')
+def get_cities(country: str):
+    """
+    Returns the list of cities for a given country/region.
+    """
+    if country in data:
+        return list(data[country].keys())
+    return {"error": "Country not found"}, 404
